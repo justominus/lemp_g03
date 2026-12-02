@@ -1,4 +1,4 @@
-    1  sudo hostnamectl set-hostname db-gNN
+    1  sudo hostnamectl set-hostname db-g03
     2  sudo timedatectl set-timezone America/Guayaquil
     3  sudo apt install mariadb-server -y
     4  sudo mariadb-secure-installation
