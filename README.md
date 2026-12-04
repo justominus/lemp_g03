@@ -112,15 +112,47 @@ Las credenciales y los secretos de autenticación no se incluyen en los archivos
 
 Las pruebas posteriores al reinicio confirmaron que los servicios permanecieron activos y habilitados, y que el catálogo conservó los registros almacenados.
 
-## 9. Archivos de configuración
+## 9. Estructura del repositorio
 
-El repositorio contiene los archivos documentales de la implementación y las configuraciones recopiladas durante el desarrollo.
+El repositorio se organiza de acuerdo con la distribución de los servicios implementados en los dos servidores virtuales.
 
-- `Anexos_Configuracion/`: extractos de las configuraciones de seguridad.
-- `Configuraciones_Completas/WEB/`: configuraciones de Nginx, PHP, PHP-FPM y phpMyAdmin.
-- `Configuraciones_Completas/BD/`: configuración de MariaDB, esquema SQL y documentación de usuarios y privilegios.
+```text
+lemp-g03/
+├── README.md
+├── .gitignore
+├── db-g03/
+│   ├── comandos.md
+│   ├── schema.sql
+│   └── config/
+│       ├── 50-server.cnf
+│       ├── usuarios-permisos.sql
+│       └── ufw-bd.txt
+└── web-g03/
+    ├── comandos.md
+    ├── sitio/
+    └── config/
+        ├── lemp-g03.conf
+        ├── nginx.conf
+        ├── php.ini
+        ├── www.conf
+        ├── phpmyadmin-lemp-g03.php
+        ├── db.php.example
+        └── ufw-web.txt
+```
 
-Los archivos que contienen información de autenticación se publican con valores ficticios o secretos omitidos.
+### Servidor de base de datos
+
+- `db-g03/comandos.md`: comandos utilizados durante la instalación, configuración y verificación de MariaDB.
+- `db-g03/schema.sql`: creación de la base de datos, tablas y registros iniciales.
+- `db-g03/config/`: configuración de MariaDB, documentación de usuarios y privilegios y reglas del firewall UFW.
+
+### Servidor web
+
+- `web-g03/comandos.md`: comandos utilizados durante la instalación, configuración y verificación de los servicios web.
+- `web-g03/sitio/`: código fuente de la aplicación web.
+- `web-g03/config/`: archivos de configuración de Nginx, PHP, PHP-FPM, phpMyAdmin, modelo de conexión a MariaDB y reglas del firewall UFW.
+
+Los archivos de configuración se incluyen con fines documentales. Las contraseñas, claves privadas, hashes de autenticación y secretos reales no se incluyen en las versiones publicadas.
 
 ## 10. Resultados
 

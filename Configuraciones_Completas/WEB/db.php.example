@@ -1,8 +1,0 @@
-<?php
-// Grupo 03 - Modelo documental de conexion.
-// Los valores son ficticios.
-
-$host = 'HOST_BASE_DATOS';
-$dbname = 'NOMBRE_BASE_DATOS';
-$user = 'USUARIO_APLICACION';
-$password = 'CONTRASENA_NO_INCLUIDA';
