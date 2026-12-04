@@ -1,39 +1,135 @@
-# Proyecto Primer Parcial — Pila LEMP en Dos Servidores (`lemp-g03`)
+# Implementación de una pila LEMP en dos servidores – Grupo 03
 
-**Asignatura:** Administración de Sistemas Operativos (Carrera de Computación — UPS)  
-**Docente:** Ing. Rodrigo Tufiño  
-**Número de grupo:** `g03`  
-**Plataforma:** Ubuntu Server 26.04 (Zona horaria `America/Guayaquil`)
+## Universidad Politécnica Salesiana
 
----
+- **Carrera:** Computación
+- **Asignatura:** Administración de Sistemas Operativos
+- **Proyecto:** Primer parcial
+- **Grupo:** 03
 
-## Integrantes y distribución de roles
+## 1. Descripción del proyecto
 
-| Integrante | Rol principal | Usuario de GitHub |
-| :--- | :--- | :--- |
-| **Mario Zurita** | Coordinación e informe | — |
-| **Alex Dubert** | Servidor de base de datos (`db-g03`) | `@justominus` |
-| **Marissa Pozo** | Servidor web y PHP (`web-g03`) | `@Marissa-creator4` |
-| **Rony Cedeño** | Seguridad y pruebas | `@RonyCede558` |
+El proyecto consiste en la implementación de una arquitectura LEMP distribuida en dos servidores virtuales Ubuntu Server alojados en Microsoft Azure.
 
----
+Se desarrolló un catálogo de bibliografía técnica que permite consultar un listado de libros y visualizar la información detallada de cada registro. La administración de los datos se realiza mediante phpMyAdmin.
 
-## Servidores e IPs
+## 2. Integrantes y responsabilidades
 
-| Hostname | IP asignada | Función principal | Puertos habilitados |
-| :--- | :--- | :--- | :--- |
-| `web-g03` *(en proceso)* | *En proceso* | Servidor web (Nginx, PHP-FPM, sitio PHP y phpMyAdmin) | `22/tcp`, `80/tcp` |
-| `db-g03` | `192.168.64.5` | Servidor de base de datos (MariaDB `lemp_g03`) | `22/tcp`, `3306/tcp` (solo desde `IP_WEB`) |
+| Integrante | Responsabilidad | GitHub |
+|---|---|---|
+| Mario Zurita | Coordinación e informe técnico | danielg69pzurita-max |
+| Alex Dubert | Servidor de base de datos | justominus |
+| Marissa Pozo | Servidor web y aplicación PHP | Marissa-creator4 |
+| Rony Cedeño | Seguridad y pruebas | RonyCede558 |
 
----
+## 3. Arquitectura
 
-## Descripción breve de la arquitectura
+La infraestructura está compuesta por dos servidores virtuales conectados mediante una red privada de Microsoft Azure.
 
-La solución separa el servidor web del servidor de base de datos para que el navegador del cliente nunca se comunique directamente con MariaDB:
+| Característica | Servidor WEB | Servidor BD |
+|---|---|---|
+| Hostname | web-g03 | db-g03 |
+| IP privada | 10.0.0.5 | 10.0.0.4 |
+| Sistema operativo | Ubuntu Server 26.04.1 LTS | Ubuntu Server 26.04.1 LTS |
+| Servicios | Nginx, PHP-FPM, phpMyAdmin | MariaDB |
+| Puerto de aplicación | TCP 80 | TCP 3306 |
 
-1. **Cliente (`lemp-g03.internal`):** Realiza peticiones HTTP al puerto `80` del servidor web (`web-g03`).
-2. **Servidor web (`web-g03`):** Nginx escucha en el puerto `80`, atiende el sitio PHP en `/var/www/lemp-g03/public` (`index.php` y `detalle.php`) y publica `phpMyAdmin` en `/phpmyadmin`, delegando la ejecución PHP a PHP-FPM mediante socket UNIX. Las credenciales de conexión se almacenan fuera del directorio público en `/etc/lemp-g03/db.php`.
-3. **Servidor de base de datos (`db-g03` - `192.168.64.5`):** MariaDB escucha únicamente en su IP privada (`192.168.64.5`) y puerto `3306`, aceptando conexiones exclusivamente desde la IP del servidor web con usuarios de privilegios mínimos (`app_g03` con `SELECT` para el sitio y `admin_g03` para administración desde `phpMyAdmin`).
+El servidor web procesa las solicitudes HTTP y establece la comunicación con MariaDB mediante la red privada.
 
-```text
-[MV Cliente] --(HTTP :80)--> [web-g03: Nginx + PHP-FPM + phpMyAdmin] --(MariaDB :3306)--> [db-g03 (192.168.64.5): MariaDB (lemp_g03)]
+## 4. Tecnologías utilizadas
+
+- Ubuntu Server 26.04.1 LTS
+- Microsoft Azure
+- Nginx
+- PHP 8.5
+- PHP-FPM
+- MariaDB
+- phpMyAdmin
+- UFW
+- SSH
+- Git y GitHub
+
+## 5. Aplicación web
+
+El sistema implementado corresponde a un catálogo de bibliografía técnica.
+
+Sus funcionalidades principales son:
+
+- Listado de libros.
+- Consulta de información detallada.
+- Clasificación por categorías.
+- Administración de registros mediante phpMyAdmin.
+- Conexión con una base de datos remota.
+
+Nombre de dominio interno: `lemp-g03.internal`.
+
+## 6. Base de datos
+
+Nombre: `lemp_g03`.
+
+El modelo relacional contiene dos tablas:
+
+- `categorias`: almacena las categorías bibliográficas.
+- `libros`: almacena la información de los libros y su categoría correspondiente.
+
+Las tablas utilizan el motor InnoDB y una relación mediante clave foránea.
+
+El esquema inicial contiene cinco categorías y diez libros. Durante las pruebas funcionales se incorporó un registro adicional.
+
+## 7. Seguridad
+
+Se implementaron y verificaron los siguientes controles:
+
+| Código | Control | Resultado |
+|---|---|---|
+| S1 | Restricción del acceso SSH como root | Cumplido |
+| S2 | Firewall UFW y control de conexiones entrantes | Parcial |
+| S3 | Escucha privada de MariaDB | Cumplido |
+| S4 | Configuración segura de MariaDB | Cumplido |
+| S5 | Privilegios diferenciados de usuarios | Verificado |
+| S6 | Protección del archivo de credenciales | Cumplido |
+| S7 | Configuración segura de Nginx y PHP | Cumplido |
+| S8 | Restricciones de autenticación en phpMyAdmin | Cumplido |
+
+UFW permanece activo en ambos servidores con una política de denegación de conexiones entrantes por defecto. La restricción específica del origen SSH requiere una verificación adicional.
+
+Las credenciales y los secretos de autenticación no se incluyen en los archivos publicados.
+
+## 8. Pruebas funcionales
+
+| Código | Prueba | Resultado |
+|---|---|---|
+| P1 | Comunicación entre servidores | Satisfactorio |
+| P2 | Servicios Nginx y PHP-FPM | Satisfactorio |
+| P3 | Servicio MariaDB | Satisfactorio |
+| P4 | Listado de libros | Satisfactorio |
+| P5 | Detalle de libros | Satisfactorio |
+| P6 | Acceso a phpMyAdmin | Satisfactorio |
+| P7 | Inserción y visualización de registros | Satisfactorio |
+| P8 | Ausencia de Apache | Satisfactorio |
+| P9 | Persistencia después del reinicio | Satisfactorio |
+| P10 | Conectividad TCP entre servidores | Satisfactorio |
+
+Las pruebas posteriores al reinicio confirmaron que los servicios permanecieron activos y habilitados, y que el catálogo conservó los registros almacenados.
+
+## 9. Archivos de configuración
+
+El repositorio contiene los archivos documentales de la implementación y las configuraciones recopiladas durante el desarrollo.
+
+- `Anexos_Configuracion/`: extractos de las configuraciones de seguridad.
+- `Configuraciones_Completas/WEB/`: configuraciones de Nginx, PHP, PHP-FPM y phpMyAdmin.
+- `Configuraciones_Completas/BD/`: configuración de MariaDB, esquema SQL y documentación de usuarios y privilegios.
+
+Los archivos que contienen información de autenticación se publican con valores ficticios o secretos omitidos.
+
+## 10. Resultados
+
+Se implementó una arquitectura LEMP distribuida, con separación entre los servicios web y de base de datos.
+
+Las diez pruebas funcionales permitieron comprobar la comunicación entre servidores, el funcionamiento del catálogo, la administración de registros y la persistencia de los servicios después del reinicio.
+
+## 11. Repositorio
+
+https://github.com/justominus/lemp_g03
+
+Proyecto académico desarrollado por el Grupo 03 de la Universidad Politécnica Salesiana.
