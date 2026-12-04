@@ -1,0 +1,4 @@
+#Grupo 03 - MariaDB
+#Configuracion de escucha en red privada
+[mysqld]
+bind-address = 10.0.0.4
