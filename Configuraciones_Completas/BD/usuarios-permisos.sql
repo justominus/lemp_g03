@@ -1,0 +1,2 @@
+-- Pendiente: incorporar las sentencias originales revisadas por el responsable de BD.
+-- No incluir contraseñas ni hashes. Este archivo no es un script de despliegue.

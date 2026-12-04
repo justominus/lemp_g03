@@ -1,0 +1,30 @@
+GRUPO 03 - PROYECTO LEMP
+Servidor web (web-g03)
+Documentación del firewall UFW
+========================================
+
+CONFIGURACIÓN GENERAL
+
+Estado: Activo.
+Registro de eventos: Activado (nivel bajo).
+Política de entrada: Denegar.
+Política de salida: Permitir.
+Enrutamiento de tráfico: Deshabilitado.
+Nuevos perfiles: Omitir.
+
+REGLAS DE ACCESO
+
+- SSH: permitido mediante las reglas vigentes de UFW para IPv4 e IPv6.
+- HTTP: permitido para la publicación del sitio web mediante IPv4 e IPv6.
+
+DESCRIPCIÓN
+
+El firewall UFW se encuentra activo y aplica una política predeterminada de denegación del tráfico entrante. Se permite el tráfico correspondiente a los servicios de administración remota y publicación del sitio web.
+
+Esta configuración permite el funcionamiento de Nginx y el acceso al catálogo bibliográfico desde las máquinas cliente.
+
+OBSERVACIÓN DE SEGURIDAD
+
+Las reglas SSH de UFW no presentan restricciones de origen. Se recomienda verificar las restricciones adicionales establecidas en el grupo de seguridad de red (NSG) de Microsoft Azure.
+
+Por motivos de seguridad, se omiten los detalles de direccionamiento de la infraestructura en esta versión documental.
