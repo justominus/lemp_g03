@@ -1,0 +1,8 @@
+-- Copia documental: hashes de autenticación omitidos. No ejecutar directamente.
+CREATE USER `admin_g03`@`10.0.0.5` IDENTIFIED BY PASSWORD '<HASH OMITIDO>';
+CREATE USER `app_g03`@`10.0.0.5` IDENTIFIED BY PASSWORD '<HASH OMITIDO>';
+GRANT USAGE ON *.* TO `admin_g03`@`10.0.0.5` IDENTIFIED BY PASSWORD '<HASH OMITIDO>';
+GRANT ALL PRIVILEGES ON `lemp_g03`.* TO `admin_g03`@`10.0.0.5`;
+GRANT USAGE ON *.* TO `app_g03`@`10.0.0.5` IDENTIFIED BY PASSWORD '<HASH OMITIDO>';
+GRANT SELECT ON `lemp_g03`.* TO `app_g03`@`10.0.0.5`;
+FLUSH PRIVILEGES;

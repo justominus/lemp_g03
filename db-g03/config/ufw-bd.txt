@@ -1,0 +1,28 @@
+GRUPO 03 - PROYECTO LEMP
+Servidor de base de datos (db-g03)
+Documentación del firewall UFW
+========================================
+
+CONFIGURACIÓN GENERAL
+
+Estado: Activo.
+Registro de eventos: Activado (nivel bajo).
+Política de entrada: Denegar.
+Política de salida: Permitir.
+Enrutamiento de tráfico: Deshabilitado.
+Nuevos perfiles: Omitir.
+
+REGLAS DE ACCESO
+
+- SSH: permitido mediante las reglas vigentes de UFW para IPv4 e IPv6.
+- MariaDB: acceso restringido exclusivamente al servidor web autorizado.
+
+DESCRIPCIÓN
+
+El firewall UFW se encuentra activo y aplica una política predeterminada de denegación del tráfico entrante. Se restringe el acceso al servicio MariaDB al servidor web, permitiendo la comunicación entre los componentes de la pila LEMP.
+
+OBSERVACIÓN DE SEGURIDAD
+
+Las reglas SSH de UFW no presentan restricciones de origen. Se recomienda verificar las restricciones adicionales establecidas en el grupo de seguridad de red (NSG) de Microsoft Azure.
+
+Por motivos de seguridad, se omiten los detalles de direccionamiento de la infraestructura en esta versión documental.
